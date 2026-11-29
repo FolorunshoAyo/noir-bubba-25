@@ -14,11 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="dim" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i></i></div>
 <button id="song-btn" class="song-btn" type="button" aria-label="Music on or off" hidden>♪</button>
 
@@ -180,7 +181,8 @@
     <p class="eyebrow rv">Look how far you have come</p>
     <h2 class="rv">You worked for every single step.</h2>
 
-    <div class="steps">
+    <div class="steps" id="steps">
+      <i class="steps-fill"></i>
       <article class="step rv">
         <img class="zoom" src="assets/img/gil-red1.jpg" alt="" loading="lazy">
         <div><span class="step-n">01</span><h3>Front Desk Officer</h3><p class="where">GIL Automation</p><p>And, unofficially, Marcomm's extra pair of hands.</p></div>
@@ -273,16 +275,16 @@
     <p class="eyebrow rv">For you</p>
     <h2 class="rv">A letter</h2>
     <div class="paper">
-      <p class="rv hand">My Noir Bubba,</p>
-      <p class="rv">Happy 25th birthday.</p>
-      <p class="rv">I met you at a front desk. I had no idea that the girl greeting everyone who walked into GIL would become the person I cannot go a day without talking to.</p>
-      <p class="rv">We started as friends. Two people going places and getting to know each other. Somewhere along the way I caught feelings, and on the first of August I asked you to be mine. I would ask you again every single day.</p>
-      <p class="rv">I have watched you work for everything you have. Front desk. Service year. Marcomm. Now Pepsi. You are caring and tough, soft-spoken and strong-willed, funny and disciplined, all in one person. I still do not know how you do it.</p>
-      <p class="rv">The distance is not easy. But you make it feel smaller every day, with your gist, your laugh, and your face on my screen at night.</p>
-      <p class="rv">Twenty-five looks beautiful on you. I cannot wait to see what you do with it, and I plan to be right there for all of it.</p>
-      <p class="rv">I am coming home soon. Until then:</p>
-      <p class="rv ich">Ich liebe dich, Obim.</p>
-      <p class="rv hand sign">Always yours.</p>
+      <p class="hand">My Noir Bubba,</p>
+      <p>Happy 25th birthday.</p>
+      <p>I met you at a front desk. I had no idea that the girl greeting everyone who walked into GIL would become the person I cannot go a day without talking to.</p>
+      <p>We started as friends. Two people going places and getting to know each other. Somewhere along the way I caught feelings, and on the first of August I asked you to be mine. I would ask you again every single day.</p>
+      <p>I have watched you work for everything you have. Front desk. Service year. Marcomm. Now Pepsi. You are caring and tough, soft-spoken and strong-willed, funny and disciplined, all in one person. I still do not know how you do it.</p>
+      <p>The distance is not easy. But you make it feel smaller every day, with your gist, your laugh, and your face on my screen at night.</p>
+      <p>Twenty-five looks beautiful on you. I cannot wait to see what you do with it, and I plan to be right there for all of it.</p>
+      <p>I am coming home soon. Until then:</p>
+      <p class="ich">Ich liebe dich, Obim.</p>
+      <p class="hand sign">Always yours.</p>
     </div>
   </section>
 
@@ -351,6 +353,6 @@
   <div id="lb-body"></div>
 </div>
 
-<script src="js/main.js?v=4" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>

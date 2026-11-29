@@ -452,11 +452,22 @@
     if (img) openLb(`<img src="${img.getAttribute('src')}" alt="">`);
   });
 
+  /* ---------- Chapter numerals ---------- */
+  const chaps = [['#reasons', '01'], ['#story', '02'], ['#moments', '03'], ['#rise', '04'], ['#notes', '05'], ['#distance', '06'], ['#letter', '07']].map(([sel, n]) => {
+    const eb = $(`${sel} .eyebrow`);
+    const el = document.createElement('span');
+    el.className = 'chap';
+    el.textContent = n;
+    el.setAttribute('aria-hidden', 'true');
+    eb.parentNode.insertBefore(el, eb);
+    return el;
+  });
+
   /* ---------- Reveal + autoplay observers ---------- */
   const revealIO = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
   }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv').forEach((el) => revealIO.observe(el));
+  $$('.rv, .chap').forEach((el) => revealIO.observe(el));
 
   // iOS only decodes a handful of videos at once, so keep a small pool loaded
   const loaded = [];
@@ -486,6 +497,38 @@
     v.addEventListener('click', () => { if (v.paused) startVideo(v); });
   });
 
+  /* ---------- Letter: split into words so they can light up one by one ---------- */
+  const letterEl = $('#letter'), dimEl = $('#dim');
+  const lines = $$('.paper p').map((p) => {
+    p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+    return { el: p, words: $$('.w', p), lit: 0 };
+  });
+  const letterFx = (vh) => {
+    const r = letterEl.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > vh + 80) { dimEl.style.opacity = 0; return; }
+    dimEl.style.opacity = (clamp(Math.min((vh - r.top) / vh, r.bottom / (vh * .7)), 0, 1) * .74).toFixed(3);
+    lines.forEach((l) => {
+      const b = l.el.getBoundingClientRect();
+      if (b.bottom < -200 || b.top > vh + 200) return;
+      const lit = Math.round(clamp((vh * .8 - b.top) / (b.height + vh * .25), 0, 1) * l.words.length);
+      if (lit === l.lit) return;
+      const lo = Math.min(lit, l.lit), hi = Math.max(lit, l.lit);
+      for (let i = lo; i < hi; i++) l.words[i].classList.toggle('on', i < lit);
+      l.lit = lit;
+      l.el.classList.toggle('lit', lit === l.words.length);
+    });
+  };
+
+  /* ---------- Career path ---------- */
+  const stepsEl = $('#steps'), lastStep = $('.step:last-of-type', stepsEl);
+  let cheered = false;
+  const stepsFx = (vh) => {
+    const r = stepsEl.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > vh + 80) return;
+    stepsEl.style.setProperty('--p', clamp((vh * .7 - r.top) / r.height, 0, 1).toFixed(3));
+    if (!cheered && lastStep.getBoundingClientRect().top < vh * .55) { cheered = true; fx.celebrate(2600); }
+  };
+
   /* ---------- Scroll choreography ---------- */
   const bar = $('.progress i');
   const cakeEl = $('#cake'), medal = $('#medal');
@@ -509,6 +552,13 @@
 
     scenesFx(vh);
     tunnelFx(vh);
+    letterFx(vh);
+    stepsFx(vh);
+    chaps.forEach((c) => {
+      const top = c.nextElementSibling.getBoundingClientRect().top;
+      if (top < -300 || top > vh + 300) return;
+      c.style.setProperty('--cy', `${((top - vh * .6) * .16).toFixed(1)}px`);
+    });
 
     if (finale) {
       sky.morph = 1;

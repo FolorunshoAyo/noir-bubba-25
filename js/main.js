@@ -497,26 +497,50 @@
     v.addEventListener('click', () => { if (v.paused) startVideo(v); });
   });
 
-  /* ---------- Letter: split into words so they can light up one by one ---------- */
-  const letterEl = $('#letter'), dimEl = $('#dim');
-  const lines = $$('.paper p').map((p) => {
+  /* ---------- Letter: one reading line lights the words in order ---------- */
+  const letterEl = $('#letter'), dimEl = $('#dim'), paper = $('.paper');
+  const words = [];
+  $$('p', paper).forEach((p) => {
     p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
-    return { el: p, words: $$('.w', p), lit: 0 };
+    $$('.w', p).forEach((el) => words.push({ el, p, at: 0 }));
   });
+  const glowLine = $('.ich', paper);
+  const lastGlow = words.map((w) => w.p).lastIndexOf(glowLine);
+  let litCount = 0;
+  // Each word gets the scroll position at which it lights: row by row, left to right within a row
+  const measureLetter = () => {
+    const base = paper.getBoundingClientRect().top;
+    let row = [], rowTop = null;
+    const flush = () => {
+      if (!row.length) return;
+      const h = row[0].el.offsetHeight;
+      row.forEach((w, i) => { w.at = rowTop + h * (i / row.length); });
+      row = [];
+    };
+    words.forEach((w) => {
+      const top = w.el.getBoundingClientRect().top - base;
+      if (rowTop === null || Math.abs(top - rowTop) > 4) { flush(); rowTop = top; }
+      row.push(w);
+    });
+    flush();
+  };
+  measureLetter();
+  addEventListener('load', measureLetter);
+  addEventListener('resize', measureLetter);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureLetter);
+
   const letterFx = (vh) => {
     const r = letterEl.getBoundingClientRect();
     if (r.bottom < -80 || r.top > vh + 80) { dimEl.style.opacity = 0; return; }
     dimEl.style.opacity = (clamp(Math.min((vh - r.top) / vh, r.bottom / (vh * .7)), 0, 1) * .74).toFixed(3);
-    lines.forEach((l) => {
-      const b = l.el.getBoundingClientRect();
-      if (b.bottom < -200 || b.top > vh + 200) return;
-      const lit = Math.round(clamp((vh * .8 - b.top) / (b.height + vh * .25), 0, 1) * l.words.length);
-      if (lit === l.lit) return;
-      const lo = Math.min(lit, l.lit), hi = Math.max(lit, l.lit);
-      for (let i = lo; i < hi; i++) l.words[i].classList.toggle('on', i < lit);
-      l.lit = lit;
-      l.el.classList.toggle('lit', lit === l.words.length);
-    });
+    const readY = vh * .62 - paper.getBoundingClientRect().top;
+    let n = litCount;
+    while (n < words.length && words[n].at <= readY) n++;
+    while (n > 0 && words[n - 1].at > readY) n--;
+    if (n === litCount) return;
+    for (let i = Math.min(n, litCount); i < Math.max(n, litCount); i++) words[i].el.classList.toggle('on', i < n);
+    litCount = n;
+    glowLine.classList.toggle('lit', n > lastGlow);
   };
 
   /* ---------- Career path ---------- */

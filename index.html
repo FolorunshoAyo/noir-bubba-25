@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070f">
+<title>For Shabzy 💙</title>
+<meta property="og:title" content="For Shabzy 💙">
+<meta property="og:description" content="Open this somewhere quiet. It's just for you.">
+<meta property="og:image" content="https://folorunshoayo.github.io/noir-bubba-25/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💙%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<button id="song-btn" class="song-btn" type="button" aria-label="Music on or off" hidden>♪</button>
+
+<!-- Gate -->
+<div id="gate">
+  <div class="gate-in">
+    <p class="eyebrow">a little something for</p>
+    <h1 class="gate-name">Shabzy</h1>
+    <form id="gate-form" autocomplete="off">
+      <p class="gate-q">Only you know this.<br><em>What do I call you?</em></p>
+      <label class="gate-field">
+        <span>My</span>
+        <input id="gate-input" type="text" inputmode="text" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="…" aria-label="What do I call you?">
+      </label>
+      <p id="gate-hint" class="gate-hint" aria-live="polite"></p>
+      <button class="btn" type="submit">Open</button>
+    </form>
+    <button id="gate-again" class="btn" type="button" hidden>Open it again 💙</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-txt">
+      <p class="eyebrow h-rise" style="--d:0s">Happy 25th birthday</p>
+      <h1 class="hero-name">
+        <span class="h-rise" style="--d:.15s">Abimbola</span>
+        <span class="h-rise" style="--d:.3s">Aishat Oladele</span>
+      </h1>
+      <p class="hero-sub h-rise" style="--d:.5s">Shabzy to the world.<br><em>My Noir Bubba</em> to me.</p>
+    </div>
+    <div class="scroll-cue h-rise" style="--d:1.2s"><span>scroll slowly</span><i></i></div>
+  </section>
+
+  <!-- Intro -->
+  <section id="intro" class="sec center">
+    <p class="big rv">Twenty-five years of you.</p>
+    <p class="big rv" style="--d:.15s">I have only been around for a little of it,</p>
+    <p class="big rv gold" style="--d:.3s"><em>but I have been paying attention.</em></p>
+  </section>
+
+  <!-- Reasons -->
+  <section id="reasons" class="sec">
+    <p class="eyebrow rv">One for every year</p>
+    <h2 class="rv">25 things I love about you</h2>
+    <div class="deck-wrap">
+      <div id="deck" class="deck"></div>
+      <div class="deck-meta">
+        <span id="deck-count">01 / 25</span>
+        <span class="deck-bar"><i id="deck-fill"></i></span>
+        <span class="deck-hint">swipe →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="sec">
+    <p class="eyebrow rv">How we got here</p>
+    <h2 class="rv">It started at a front desk.</h2>
+
+    <div class="tl" id="tl">
+      <i class="tl-fill"></i>
+
+      <article class="tl-item rv">
+        <h3>GIL Automation</h3>
+        <p>You were the first face everyone saw when they walked in. Front desk officer, and somehow already helping Marcomm on the side. That is where I met you.</p>
+        <div class="duo">
+          <img class="zoom tilt-l" src="assets/img/gil-sofa.jpg" alt="" loading="lazy">
+          <img class="zoom tilt-r" src="assets/img/portrait.jpg" alt="" loading="lazy">
+        </div>
+      </article>
+
+      <article class="tl-item rv">
+        <h3>Friends first</h3>
+        <p>No rush. Just two people going places and finding out about each other, one outing at a time.</p>
+        <img class="zoom solo" src="assets/img/brown-us.jpg" alt="" loading="lazy">
+        <div class="duo">
+          <img class="zoom tilt-l" src="assets/img/brown1.jpg" alt="" loading="lazy">
+          <img class="zoom tilt-r" src="assets/img/brown2.jpg" alt="" loading="lazy">
+        </div>
+      </article>
+
+      <article class="tl-item rv">
+        <h3>Skate City</h3>
+        <p>Helmets on, holding on to each other. This was the day before I asked. I think my heart had already decided.</p>
+        <div class="duo">
+          <img class="zoom tilt-l" src="assets/img/skate-us.jpg" alt="" loading="lazy">
+          <img class="zoom tilt-r" src="assets/img/skate-selfie.jpg" alt="" loading="lazy">
+        </div>
+      </article>
+
+      <article class="tl-item tl-big rv">
+        <p class="eyebrow">International Girlfriends Day</p>
+        <h3 class="date">1 August 2025</h3>
+        <p>I asked you to be my girlfriend.<br><em>Still the best question I have ever asked.</em></p>
+        <img class="zoom solo" src="assets/img/us-august.jpg" alt="" loading="lazy">
+        <p class="days"><b id="days-us">0</b> days of us, and counting.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Since then -->
+  <section id="moments" class="sec">
+    <p class="eyebrow rv">Since then</p>
+    <h2 class="rv">Every little thing you have shared with me</h2>
+    <p class="lead rv">Your days. Your outfits. Your face at random hours. I kept all of it.</p>
+    <div id="pols" class="pols"></div>
+
+    <h3 class="sub rv">And in motion</h3>
+    <p class="lead rv">Tap one to play it with sound.</p>
+    <div id="clips" class="clips"></div>
+  </section>
+
+  <!-- Career -->
+  <section id="rise" class="sec">
+    <p class="eyebrow rv">Look how far you have come</p>
+    <h2 class="rv">You worked for every single step.</h2>
+
+    <div class="steps">
+      <article class="step rv">
+        <img class="zoom" src="assets/img/gil-red1.jpg" alt="" loading="lazy">
+        <div><span class="step-n">01</span><h3>Front Desk Officer</h3><p class="where">GIL Automation</p><p>And, unofficially, Marcomm's extra pair of hands.</p></div>
+      </article>
+      <article class="step rv">
+        <img class="zoom" src="assets/img/nysc-cert2.jpg" alt="" loading="lazy">
+        <div><span class="step-n">02</span><h3>NYSC</h3><p class="where">Service year</p><p>Completed. Certificate in hand, smile to match.</p></div>
+      </article>
+      <article class="step rv">
+        <img class="zoom" src="assets/img/gil-glasses.jpg" alt="" loading="lazy">
+        <div><span class="step-n">03</span><h3>Marcomm Executive</h3><p class="where">GIL Automation</p><p>The work you were already doing, finally with your name on it. Almost a year of showing them who you are.</p></div>
+      </article>
+      <article class="step rv">
+        <img class="zoom" src="assets/img/pepsi.jpg" alt="" loading="lazy">
+        <div><span class="step-n">04</span><h3>Graduate Trainee</h3><p class="where">Pepsi</p><p>And now this. Look at you.</p></div>
+      </article>
+    </div>
+
+    <p class="big center rv">Nobody handed you any of it. I watched you earn it, and <em class="gold">I am so proud of you.</em></p>
+
+    <div class="pin rv">
+      <span class="pin-ic">📍</span>
+      <p><b>PS.</b> Now the job has you out at overnight parties, finding your way everywhere. I said it first: you are a walking Google Maps.</p>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes" class="sec">
+    <p class="eyebrow rv">Proof that I listen</p>
+    <h2 class="rv">I have been taking notes.</h2>
+    <div class="note rv">
+      <div class="note-bar"><span>‹ Notes</span><span>•••</span></div>
+      <h3>Shabzy 💙</h3>
+      <ul>
+        <li>Blue <i class="sw" style="--c:#2f6fe4"></i></li>
+        <li>Royal blue <i class="sw" style="--c:#4169e1"></i></li>
+        <li>Royal blue <small>(yes, I wrote it twice)</small> <i class="sw" style="--c:#4169e1"></i></li>
+        <li>Powder blue <i class="sw" style="--c:#b6d0f2"></i></li>
+        <li>Turquoise <i class="sw" style="--c:#40e0d0"></i></li>
+        <li>Tulips 🌷</li>
+        <li>Gold jewellery</li>
+        <li>Nude lipstick, clear lip gloss. Never red.</li>
+        <li>Nails: red, wine, magenta <i class="sw" style="--c:#d0202f"></i><i class="sw" style="--c:#7b1e3a"></i><i class="sw" style="--c:#c2338a"></i></li>
+        <li>Does not like yellow</li>
+        <li>Hates skirts</li>
+        <li>Bags are not her thing. Cross bags only.</li>
+        <li>Hair accessories: always yes</li>
+        <li>Cannot dance <small>(still perfect)</small></li>
+        <li>Song on repeat: Home Training, Mayorkun 🎧</li>
+      </ul>
+    </div>
+    <p class="lead center rv">I notice everything about you.</p>
+  </section>
+
+  <!-- Obim -->
+  <section id="obim" class="sec center">
+    <p class="eyebrow rv">Pop quiz</p>
+    <h2 class="rv">What does <em>“Obim”</em> mean?</h2>
+    <div class="quiz rv">
+      <button class="btn ghost" data-a="husband" type="button">Husband</button>
+      <button class="btn ghost" data-a="love" type="button">My love</button>
+    </div>
+    <p id="quiz-out" class="quiz-out" aria-live="polite"></p>
+  </section>
+
+  <!-- Distance -->
+  <section id="distance" class="sec center">
+    <p class="eyebrow rv">The distance</p>
+    <h2 class="rv">Most days, this is us.</h2>
+    <p class="lead rv">A screen. A late-night call. Your face.<br>Still the best part of my day.</p>
+    <div class="phones rv">
+      <img class="ph l zoom" src="assets/img/ft4.jpg" alt="" loading="lazy">
+      <img class="ph c zoom" src="assets/img/ft2.jpg" alt="" loading="lazy">
+      <img class="ph r zoom" src="assets/img/ft-teddy.jpg" alt="" loading="lazy">
+    </div>
+
+    <p class="big rv">But not for much longer.</p>
+    <div class="cd rv" id="cd">
+      <div><b id="cd-d">00</b><span>days</span></div>
+      <div><b id="cd-h">00</b><span>hours</span></div>
+      <div><b id="cd-m">00</b><span>minutes</span></div>
+      <div><b id="cd-s">00</b><span>seconds</span></div>
+    </div>
+    <p class="cd-cap rv" id="cd-cap">until I land · 19 December</p>
+    <p class="lead rv">And I am not coming empty-handed. 🎁</p>
+  </section>
+
+  <!-- Letter -->
+  <section id="letter" class="sec">
+    <p class="eyebrow rv">For you</p>
+    <h2 class="rv">A letter</h2>
+    <div class="paper">
+      <p class="rv hand">My Noir Bubba,</p>
+      <p class="rv">Happy 25th birthday.</p>
+      <p class="rv">I met you at a front desk. I had no idea that the girl greeting everyone who walked into GIL would become the person I cannot go a day without talking to.</p>
+      <p class="rv">We started as friends. Two people going places and getting to know each other. Somewhere along the way I caught feelings, and on the first of August I asked you to be mine. I would ask you again every single day.</p>
+      <p class="rv">I have watched you work for everything you have. Front desk. Service year. Marcomm. Now Pepsi. You are caring and tough, soft-spoken and strong-willed, funny and disciplined, all in one person. I still do not know how you do it.</p>
+      <p class="rv">The distance is not easy. But you make it feel smaller every day, with your gist, your laugh, and your face on my screen at night.</p>
+      <p class="rv">Twenty-five looks beautiful on you. I cannot wait to see what you do with it, and I plan to be right there for all of it.</p>
+      <p class="rv">I am coming home soon. Until then:</p>
+      <p class="rv ich">Ich liebe dich, Obim.</p>
+      <p class="rv hand sign">Always yours.</p>
+    </div>
+  </section>
+
+  <!-- Wish -->
+  <section id="wish" class="sec center">
+    <div class="wish-top">
+      <p class="eyebrow rv">One last thing</p>
+      <h2 class="rv">Make a wish, Shabzy.</h2>
+      <p class="lead rv" id="wish-lead">Close your eyes. Wish. Then blow.</p>
+    </div>
+
+    <div class="cake rv" id="cake">
+      <svg viewBox="0 0 300 290" role="img" aria-label="Birthday cake with candles shaped like 25">
+        <defs>
+          <linearGradient id="g-royal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f78f0"/><stop offset="1" stop-color="#2a45b8"/></linearGradient>
+          <linearGradient id="g-powder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe8fb"/><stop offset="1" stop-color="#a9c6ee"/></linearGradient>
+          <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9a8"/><stop offset="1" stop-color="#c79a4e"/></linearGradient>
+          <radialGradient id="g-flame" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff8e8"/><stop offset=".45" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f08a3c"/></radialGradient>
+          <radialGradient id="g-glow"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="150" cy="268" rx="128" ry="11" fill="#b6d0f2" opacity=".16"/>
+        <rect x="42" y="196" width="216" height="70" rx="14" fill="url(#g-royal)"/>
+        <path d="M42 214 q18 18 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 V208 a14 14 0 0 0 -14 -12 H56 a14 14 0 0 0 -14 12z" fill="#f6f1e7"/>
+        <rect x="78" y="140" width="144" height="60" rx="12" fill="url(#g-powder)"/>
+        <path d="M78 156 q18 16 36 0 t36 0 t36 0 t36 0 V152 a12 12 0 0 0 -12 -12 H90 a12 12 0 0 0 -12 12z" fill="#f6f1e7"/>
+        <g fill="url(#g-gold)"><circle cx="70" cy="244" r="3.5"/><circle cx="110" cy="244" r="3.5"/><circle cx="150" cy="244" r="3.5"/><circle cx="190" cy="244" r="3.5"/><circle cx="230" cy="244" r="3.5"/><circle cx="104" cy="182" r="3"/><circle cx="150" cy="182" r="3"/><circle cx="196" cy="182" r="3"/></g>
+        <text x="118" y="140" text-anchor="middle" class="cnum" fill="url(#g-gold)">2</text>
+        <text x="182" y="140" text-anchor="middle" class="cnum" fill="url(#g-gold)">5</text>
+        <g class="flame" data-f transform="translate(118 78)">
+          <circle class="glow" r="34" fill="url(#g-glow)"/>
+          <path class="fl" d="M0,-24 C11,-9 10,6 0,9 C-10,6 -11,-9 0,-24Z" fill="url(#g-flame)"/>
+          <path class="smoke" d="M0,0 C-6,-10 6,-18 0,-30" fill="none" stroke="#b6d0f2" stroke-width="2" stroke-linecap="round"/>
+          <rect class="hit" x="-30" y="-40" width="60" height="70" fill="transparent"/>
+        </g>
+        <g class="flame" data-f transform="translate(182 78)">
+          <circle class="glow" r="34" fill="url(#g-glow)"/>
+          <path class="fl" d="M0,-24 C11,-9 10,6 0,9 C-10,6 -11,-9 0,-24Z" fill="url(#g-flame)"/>
+          <path class="smoke" d="M0,0 C-6,-10 6,-18 0,-30" fill="none" stroke="#b6d0f2" stroke-width="2" stroke-linecap="round"/>
+          <rect class="hit" x="-30" y="-40" width="60" height="70" fill="transparent"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wish-act" id="wish-act">
+      <button class="btn" id="mic-btn" type="button">🎤 Blow them out for real</button>
+      <p class="wish-alt" id="wish-status">or just tap the flames</p>
+    </div>
+
+    <div class="wish-done" id="wish-done">
+      <p class="eyebrow">Happy 25th birthday</p>
+      <p class="final">my Noir Bubba.</p>
+      <p class="ich">Ich liebe dich.</p>
+      <p class="hand sign">Always yours.</p>
+      <button class="btn ghost" id="again" type="button">Watch it again ↻</button>
+    </div>
+
+    <div class="tulips" id="tulips" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="lb" hidden>
+  <button id="lb-x" type="button" aria-label="Close">✕</button>
+  <div id="lb-body"></div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   // 20:25 in Lagos (UTC+1) on 19 December 2026
   const LANDING = Date.UTC(2026, 11, 19, 19, 25, 0);
   const TOGETHER = new Date(2025, 7, 1);
-  const SONG = 'assets/song.m4a';
+  const SONG = 'assets/song.m4a?v=2';
 
   const REASONS = [
     ['v07', 'You are caring', 'You care. Loudly, quietly, all the time.'],
@@ -22,7 +22,7 @@
     ['v12', 'Understanding', 'You listen first. You get me, even when I am not making sense.'],
     ['v22', 'Funny', 'You make me laugh from a whole other country.'],
     ['v09', 'A good influence', 'I am a better man since you.'],
-    ['v10', 'Selfless', 'You give and give, and you never keep score.'],
+    ['v10', 'You look out for others', 'And you always want the best for them.'],
     ['v06', 'That smile', 'Your smile. That is it. That is the reason.'],
     ['v01', 'You smell amazing', 'I would know you with my eyes closed.'],
     ['v15', 'Clean', 'Spotless. Always. And everything around you too.'],
@@ -425,14 +425,17 @@
   deckFx();
 
   /* ---------- Build: polaroids and clips ---------- */
-  const pols = $('#pols');
-  const polHtml = ([img, cap, r], i) => `
-    <figure class="pol" style="--r:${r}deg" data-speed="${(i % 3 - 1) * .035}">
-      <img src="assets/img/${img}.jpg" alt="" loading="lazy">
+  const pols = $('#tspace');
+  pols.innerHTML = POLS.map(([img, cap], i) => `
+    <figure class="pol fly" style="z-index:${POLS.length + 1 - i}">
+      <img src="assets/img/${img}.jpg" alt="">
       <figcaption>${cap}</figcaption>
-    </figure>`;
-  pols.innerHTML = [0, 1].map((col) => `<div class="pcol">${POLS.map(polHtml).filter((_, i) => i % 2 === col).join('')}</div>`).join('');
-  const polEls = $$('.pol', pols);
+    </figure>`).join('') + '<p class="fly-end">I kept all of it.<small>every single one</small></p>';
+  // Where each photo sits on screen when it reaches the camera (fractions of the viewport)
+  const SPOTS = [[-.2, -.06], [.21, .07], [-.17, .12], [.19, -.1], [-.22, .02], [.2, -.03], [-.16, -.11], [.18, .11]];
+  const flies = $$('.fly, .fly-end', pols).map((el, i) => ({ el, x: SPOTS[i % SPOTS.length][0], y: SPOTS[i % SPOTS.length][1], r: POLS[i] ? POLS[i][2] : 0, end: !POLS[i] }));
+  flies[flies.length - 1].x = 0;
+  flies[flies.length - 1].y = 0;
 
   const clips = $('#clips');
   clips.innerHTML = CLIPS.map((c) => `<button class="clip" type="button" data-v="${c}" style="background-image:url(assets/poster/${c}.jpg)" aria-label="Play video"></button>`).join('');
@@ -453,7 +456,7 @@
   const revealIO = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
   }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv, .pol').forEach((el) => revealIO.observe(el));
+  $$('.rv').forEach((el) => revealIO.observe(el));
 
   // iOS only decodes a handful of videos at once, so keep a small pool loaded
   const loaded = [];
@@ -485,11 +488,15 @@
 
   /* ---------- Scroll choreography ---------- */
   const bar = $('.progress i');
-  const tl = $('#tl'), cakeEl = $('#cake');
+  const cakeEl = $('#cake'), medal = $('#medal');
+  const scenesEl = $('#scenes'), sceneEls = $$('.scene', scenesEl), dots = $$('.scene-dots i', scenesEl);
+  const tunnel = $('#tunnel'), thint = $('#thint');
+  const SPACING = 540, START = 460, TRAVEL = (flies.length - 1) * SPACING + START;
+  let askO = 0;
   let opened = false, finale = false, ticking = false;
-  const placeHeart = () => {
-    const b = cakeEl.getBoundingClientRect();
-    const wpx = Math.min(innerWidth * .95, b.width * 1.8);
+  const placeHeart = (el = cakeEl, wpx) => {
+    const b = el.getBoundingClientRect();
+    wpx = wpx || Math.min(innerWidth * .95, b.width * 1.8);
     sky.heart = [(b.left + b.width / 2 - innerWidth / 2) * sky.wpp, (innerHeight / 2 - (b.top + b.height * .5)) * sky.wpp, wpx * sky.wpp];
   };
   const onScroll = () => {
@@ -498,17 +505,61 @@
     const y = window.scrollY, vh = innerHeight;
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     bar.style.transform = `scaleX(${clamp(y / max, 0, 1)})`;
-    sky.scroll = y * .0032;
-    sky.morph = finale ? 1 : opened ? 1 - clamp(y / (vh * .55), 0, 1) : 0;
+    sky.scroll = y * .0026;
 
-    const r = tl.getBoundingClientRect();
-    tl.style.setProperty('--p', clamp((vh * .62 - r.top) / r.height, 0, 1));
+    scenesFx(vh);
+    tunnelFx(vh);
 
-    polEls.forEach((p) => {
-      const b = p.getBoundingClientRect();
-      if (b.bottom < -100 || b.top > vh + 100) return;
-      p.style.setProperty('--py', `${((b.top + b.height / 2) - vh / 2) * parseFloat(p.dataset.speed)}px`);
+    if (finale) {
+      sky.morph = 1;
+      sky.shape = 1;
+    } else if (askO > .02) {
+      placeHeart(medal, Math.min(innerWidth * .94, vh * .5, 520));
+      sky.shape = 1;
+      sky.morph = askO;
+    } else {
+      sky.shape = y < vh * 1.5 ? 0 : 1;
+      sky.morph = opened ? 1 - clamp(y / (vh * .55), 0, 1) : 0;
+    }
+  };
+
+  const scenesFx = (vh) => {
+    const r = scenesEl.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > vh + 80) { askO = 0; return; }
+    const n = sceneEls.length;
+    const span = Math.max(1, r.height - scenesEl.firstElementChild.offsetHeight);
+    const p = clamp(-r.top / span, 0, 1) * n;
+    sceneEls.forEach((el, i) => {
+      const d = p - i - .5;
+      let o = clamp((.6 - Math.abs(d)) / .2, 0, 1);
+      if ((i === 0 && d < 0) || (i === n - 1 && d > 0)) o = 1;
+      el.style.opacity = o.toFixed(3);
+      el.style.visibility = o > .01 ? 'visible' : 'hidden';
+      el.style.setProperty('--x', clamp(d, -.7, .7).toFixed(3));
+      el.style.setProperty('--to', o === 1 ? 1 : clamp((.47 - Math.abs(d)) / .12, 0, 1).toFixed(3));
+      dots[i].classList.toggle('on', Math.abs(d) <= .5 || (i === 0 && d < 0) || (i === n - 1 && d > 0));
+      if (i === n - 1) askO = r.top > vh * .5 || r.bottom < vh * .5 ? 0 : o;
     });
+  };
+
+  const tunnelFx = (vh) => {
+    const r = tunnel.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > vh + 80) return;
+    const span = Math.max(1, r.height - tunnel.firstElementChild.offsetHeight);
+    const p = clamp(-r.top / span, 0, 1);
+    const cam = Math.min(1, p / .93) * TRAVEL;
+    const w = Math.min(innerWidth, 620);
+    flies.forEach((f, i) => {
+      let z = cam - i * SPACING - START;
+      if (f.end) z = Math.min(z, 0);
+      const st = f.el.style;
+      if (z < -2700 || z > 440) { st.visibility = 'hidden'; return; }
+      st.visibility = 'visible';
+      st.opacity = (clamp((z + 2700) / 600, 0, 1) * clamp((440 - z) / 260, 0, 1)).toFixed(3);
+      st.transform = `translate3d(calc(-50% + ${(f.x * w).toFixed(1)}px), calc(-50% + ${(f.y * vh).toFixed(1)}px), ${z.toFixed(1)}px) rotate(${f.r}deg)`;
+      st.setProperty('--dim', clamp(-z / 2600, 0, .45).toFixed(3));
+    });
+    thint.style.opacity = (1 - clamp(p / .05, 0, 1)).toFixed(2);
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -77,61 +77,102 @@
   </section>
 
   <!-- Story -->
-  <section id="story" class="sec">
-    <p class="eyebrow rv">How we got here</p>
-    <h2 class="rv">It started at a front desk.</h2>
+  <section id="story">
+    <div class="sec sec-head">
+      <p class="eyebrow rv">How we got here</p>
+      <h2 class="rv">It started at a front desk.</h2>
+    </div>
 
-    <div class="tl" id="tl">
-      <i class="tl-fill"></i>
+    <div class="scenes" id="scenes" style="--n:4">
+      <div class="stage">
 
-      <article class="tl-item rv">
-        <h3>GIL Automation</h3>
-        <p>You were the first face everyone saw when they walked in. Front desk officer, and somehow already helping Marcomm on the side. That is where I met you.</p>
-        <div class="duo">
-          <img class="zoom tilt-l" src="assets/img/gil-sofa.jpg" alt="" loading="lazy">
-          <img class="zoom tilt-r" src="assets/img/portrait.jpg" alt="" loading="lazy">
-        </div>
-      </article>
+        <article class="scene">
+          <div class="scene-bg" style="background-image:url(assets/bg/gil-sofa.jpg)"></div>
+          <div class="scene-in">
+            <div class="scene-media">
+              <img class="main zoom" src="assets/img/gil-sofa.jpg" alt="">
+              <img class="side zoom" src="assets/img/portrait.jpg" alt="">
+            </div>
+            <div class="scene-txt">
+              <span class="scene-n">01</span>
+              <h3>GIL Automation</h3>
+              <p>You were the first face everyone saw when they walked in. Front desk officer, and somehow already helping Marcomm on the side. That is where I met you.</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="tl-item rv">
-        <h3>Friends first</h3>
-        <p>No rush. Just two people going places and finding out about each other, one outing at a time.</p>
-        <img class="zoom solo" src="assets/img/brown-us.jpg" alt="" loading="lazy">
-        <div class="duo">
-          <img class="zoom tilt-l" src="assets/img/brown1.jpg" alt="" loading="lazy">
-          <img class="zoom tilt-r" src="assets/img/brown2.jpg" alt="" loading="lazy">
-        </div>
-      </article>
+        <article class="scene">
+          <div class="scene-bg" style="background-image:url(assets/bg/brown-us.jpg)"></div>
+          <div class="scene-in">
+            <div class="scene-media">
+              <img class="main wide zoom" src="assets/img/brown-us.jpg" alt="">
+              <img class="side zoom" src="assets/img/brown1.jpg" alt="">
+            </div>
+            <div class="scene-txt">
+              <span class="scene-n">02</span>
+              <h3>Friends first</h3>
+              <p>No rush. Just two people going places and finding out about each other, one outing at a time.</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="tl-item rv">
-        <h3>Skate City</h3>
-        <p>Helmets on, holding on to each other. This was the day before I asked. I think my heart had already decided.</p>
-        <div class="duo">
-          <img class="zoom tilt-l" src="assets/img/skate-us.jpg" alt="" loading="lazy">
-          <img class="zoom tilt-r" src="assets/img/skate-selfie.jpg" alt="" loading="lazy">
-        </div>
-      </article>
+        <article class="scene">
+          <div class="scene-bg" style="background-image:url(assets/bg/skate-us.jpg)"></div>
+          <div class="scene-in">
+            <div class="scene-media">
+              <img class="main zoom" src="assets/img/skate-us.jpg" alt="">
+              <img class="side zoom" src="assets/img/skate-selfie.jpg" alt="">
+            </div>
+            <div class="scene-txt">
+              <span class="scene-n">03</span>
+              <h3>Skate City</h3>
+              <p>Helmets on, holding on to each other. This was the day before I asked. I think my heart had already decided.</p>
+            </div>
+          </div>
+        </article>
 
-      <article class="tl-item tl-big rv">
-        <p class="eyebrow">International Girlfriends Day</p>
-        <h3 class="date">1 August 2025</h3>
-        <p>I asked you to be my girlfriend.<br><em>Still the best question I have ever asked.</em></p>
-        <img class="zoom solo" src="assets/img/us-august.jpg" alt="" loading="lazy">
-        <p class="days"><b id="days-us">0</b> days of us, and counting.</p>
-      </article>
+        <article class="scene scene-ask">
+          <div class="scene-in">
+            <div class="ask-top">
+              <p class="eyebrow">International Girlfriends Day</p>
+              <h3 class="date">1 August 2025</h3>
+            </div>
+            <div class="scene-media">
+              <img id="medal" class="medal zoom" src="assets/img/us-august.jpg" alt="">
+            </div>
+            <div class="scene-txt">
+              <p class="ask-line">I asked you to be my girlfriend.</p>
+              <p><em>Still the best question I have ever asked.</em></p>
+              <p class="days"><b id="days-us">0</b> days of us, and counting.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="scene-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
     </div>
   </section>
 
   <!-- Since then -->
-  <section id="moments" class="sec">
-    <p class="eyebrow rv">Since then</p>
-    <h2 class="rv">Every little thing you have shared with me</h2>
-    <p class="lead rv">Your days. Your outfits. Your face at random hours. I kept all of it.</p>
-    <div id="pols" class="pols"></div>
+  <section id="moments">
+    <div class="sec sec-head">
+      <p class="eyebrow rv">Since then</p>
+      <h2 class="rv">Every little thing you have shared with me</h2>
+      <p class="lead rv">Your days. Your outfits. Your face at random hours.</p>
+    </div>
 
-    <h3 class="sub rv">And in motion</h3>
-    <p class="lead rv">Tap one to play it with sound.</p>
-    <div id="clips" class="clips"></div>
+    <div class="tunnel" id="tunnel">
+      <div class="stage">
+        <div class="tspace" id="tspace"></div>
+        <p class="thint" id="thint">keep scrolling</p>
+      </div>
+    </div>
+
+    <div class="sec sec-after">
+      <h3 class="sub rv">And in motion</h3>
+      <p class="lead rv">Tap one to play it with sound.</p>
+      <div id="clips" class="clips"></div>
+    </div>
   </section>
 
   <!-- Career -->
@@ -310,6 +351,6 @@
   <div id="lb-body"></div>
 </div>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

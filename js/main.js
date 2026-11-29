@@ -307,15 +307,18 @@
     el.loop = true;
     el.preload = 'none';
     el.volume = .55;
-    let ok = false, wanted = true;
+    let ok = false, wanted = true, ducked = false;
     el.addEventListener('playing', () => { ok = true; btn.hidden = false; btn.classList.remove('off'); });
     el.addEventListener('pause', () => btn.classList.add('off'));
     el.addEventListener('error', () => { ok = false; btn.hidden = true; });
-    const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => {}); };
-    btn.addEventListener('click', () => { wanted = el.paused; if (el.paused) go(); else el.pause(); });
+    const go = () => { const p = el.play(); if (p && p.catch) p.catch(() => btn.classList.add('off')); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); wanted = el.paused; if (el.paused) go(); else el.pause(); });
+    // If the browser blocks the first play, start on her next touch instead
+    const retry = () => { if (wanted && !ducked && el.paused && el.getAttribute('src')) go(); };
+    ['pointerdown', 'touchend', 'keydown'].forEach((ev) => addEventListener(ev, retry, { passive: true }));
     return {
-      start() { if (!SONG) return; el.src = SONG; go(); },
-      duck(on) { if (!ok) return; if (on) el.pause(); else if (wanted) go(); },
+      start() { if (!SONG) return; el.src = SONG; btn.hidden = false; go(); },
+      duck(on) { if (on) { ducked = true; el.pause(); } else { ducked = false; if (wanted && el.getAttribute('src')) go(); } },
       get on() { return ok && !el.paused; },
     };
   })();

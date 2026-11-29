@@ -10,8 +10,7 @@
   // 20:25 in Lagos (UTC+1) on 19 December 2026
   const LANDING = Date.UTC(2026, 11, 19, 19, 25, 0);
   const TOGETHER = new Date(2025, 7, 1);
-  // Set to 'assets/song.mp3' once the file is in the repo
-  const SONG = '';
+  const SONG = 'assets/song.m4a';
 
   const REASONS = [
     ['v07', 'You are caring', 'You care. Loudly, quietly, all the time.'],
